@@ -515,7 +515,17 @@ class MobileGymEnv(BaseMobileEnv):
         """
         launch_args: dict[str, Any] = {"headless": headless}
         if browser_type == "chromium":
-            launch_args["args"] = ["--ignore-certificate-errors"]
+            # --no-sandbox: Chromium refuses to launch as root (RL/containers run as root)
+            #   without it -> env-service /reset raises -> HTTP 500.
+            # --disable-dev-shm-usage: avoid crashes when the container's /dev/shm is small.
+            # --no-proxy-server: the sim is 100% local (localhost vite); headless Chromium on Linux
+            #   auto-reads an inherited http_proxy and would route localhost through it -> /reset 500.
+            #   This forces direct connections regardless of any proxy env. ROOT-CAUSE fix.
+            # All three are safe/standard for headless automation; no behavioral change otherwise.
+            launch_args["args"] = [
+                "--ignore-certificate-errors", "--no-sandbox",
+                "--disable-dev-shm-usage", "--no-proxy-server",
+            ]
         if proxy:
             launch_args["proxy"] = {"server": proxy}
         return launch_args
