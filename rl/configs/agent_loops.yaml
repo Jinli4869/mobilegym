@@ -1,0 +1,5 @@
+# Custom agent-loop registry for verl.
+# Pass via: actor_rollout_ref.rollout.agent.agent_loop_config_path=rl/configs/agent_loops.yaml
+# The class is imported (and @register'd) when hydra instantiates this _target_.
+- name: mobile_gym_agent
+  _target_: rl.verl_agent_loop.MobileGymAgentLoop
