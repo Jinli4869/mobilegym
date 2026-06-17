@@ -67,3 +67,10 @@ mobilegym-data
 _REMOVED_FILES.md
 docs/pending
 docs/archive
+
+# RL 
+acp_logs/
+data/
+outputs/
+tensorboard_log/
+wandb/
